@@ -47,11 +47,13 @@ body {
 .logo1 {
   padding-top: 15px;
   position: relative;
-  height: 30%;
+  height: 40vh;
+  width: auto;
+  max-width: 90%;
+  object-fit: contain;
   display: block;
   margin-left: auto;
   margin-right: auto;
-  width: 35%;
 }
 .timer{
   position: absolute;
@@ -108,6 +110,9 @@ body {
 .rounded-circle {
   height: 320px;
   width: 320px;
+  max-width: 85vw;
+  max-height: 85vw;
+  object-fit: cover;
   border: white solid 5px;
   box-shadow: 1px 0px 8px 8px rgba(161, 24, 58, 0.95);
 
@@ -119,6 +124,18 @@ body {
 }
 .profileText {
   height: auto;
+}
+.profileCard {
+  width: 320px;
+  max-width: 90%;
+  height: auto;
+  border-radius: 12px;
+  border: white solid 5px;
+  box-shadow: 1px 0px 8px 8px rgba(161, 24, 58, 0.95);
+}
+.profileCard:hover {
+  transition-duration: 1s;
+  box-shadow: 1px 0px 8px 8px rgba(55,139,41);
 }
 .card-img-top {
   min-height: 350px;
@@ -554,11 +571,12 @@ footer {
   .logo1 {
     padding-top: 15px;
     position: relative;
-    height: 20%;
+    height: auto;
     display: block;
     margin-left: auto;
     margin-right: auto;
-    width: 65%;
+    width: 92%;
+    max-width: 560px;
   }
   #eveve {
     font-size: 18vw;
@@ -614,7 +632,10 @@ footer {
   }
   .logo1 {
     position: relative;
-    width: 50%;
+    height: 65vh;
+    width: auto;
+    max-width: 90%;
+    object-fit: contain;
   }
   .teamTwo {
     visibility: visible;
@@ -663,11 +684,13 @@ footer {
   .logo1 {
     padding-top: 15px;
     position: relative;
-    height: 30%;
+    height: 40vh;
+    width: auto;
+    max-width: 90%;
+    object-fit: contain;
     display: block;
     margin-left: auto;
     margin-right: auto;
-    width: 35%;
   }
 
 }
@@ -687,11 +710,13 @@ footer {
   .logo1 {
     padding-top: 15px;
     position: relative;
-    height: 30%;
+    height: 40vh;
+    width: auto;
+    max-width: 90%;
+    object-fit: contain;
     display: block;
     margin-left: auto;
     margin-right: auto;
-    width: 35%;
   }
   
 }}
