@@ -218,3 +218,10 @@ h2 {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* Photo links: no extra margin, so photos line up with their column
+   instead of being pushed past the right edge on phones */
+.photos a {
+  display: block;
+  margin: 0;
+}

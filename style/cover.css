@@ -680,3 +680,43 @@ footer {
     font-size: 22px;
   }
 }
+
+/*==========Phones (real phone widths)==============*/
+/* The home page used to be laid out 980px wide on phones and shrunk down.
+   Now that phones get their real width, these size things for it. */
+@media (max-width: 767px) {
+  /* Desktop-only heading: hidden on phones, so take it out of the layout */
+  .team {
+    display: none;
+  }
+  .timer {
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 92vw;
+    font-size: 22px;
+    text-align: center;
+    padding: 4px 16px;
+  }
+  #demo {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .story {
+    font-size: clamp(56px, 18vw, 90px);
+    margin-bottom: 10px;
+  }
+  /* Show the whole story instead of a small scrolling box */
+  .storyText {
+    height: auto;
+    overflow: visible !important;
+    border-left: none;
+    font-size: 19px;
+    line-height: 1.6;
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+  .profileText {
+    font-size: 18px;
+  }
+}
