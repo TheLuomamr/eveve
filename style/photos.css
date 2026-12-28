@@ -155,3 +155,66 @@ h2 {
   }
 
 }
+
+/*==========Year menu==============*/
+/* Scoped to the menu so the global link sizes above don't apply to it. */
+.jumbotron .nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 10px;
+  list-style: none;
+}
+.jumbotron .nav li {
+  border-right: #b3000c solid 3px;
+  line-height: 1;
+  margin: 6px 0;
+}
+.jumbotron .nav li:last-child {
+  border-right: none;
+}
+.jumbotron .nav a {
+  display: inline-block;
+  margin: 0;
+  padding: 2px 14px;
+  font-size: clamp(26px, 2.6vw, 40px);
+  white-space: nowrap;
+}
+
+/* Phones and small tablets: an even grid of years, 5 per row */
+@media (max-width: 767px) {
+  .jumbotron .nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    width: 100%;
+    padding: 0 12px;
+  }
+  .jumbotron .nav li {
+    border: none;
+    margin: 0;
+  }
+  .jumbotron .nav a {
+    display: block;
+    padding: 6px 0;
+    text-align: center;
+    font-size: clamp(20px, 6vw, 30px);
+    border: solid 2px #b3000c;
+    border-radius: 6px;
+  }
+  .jumbotron .nav a.active-page {
+    color: #fff;
+    background-color: #0d5901;
+    border-color: #0d5901;
+    text-decoration: none;
+  }
+}
+
+/* Very narrow phones: 4 per row so the years stay readable */
+@media (max-width: 359px) {
+  .jumbotron .nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

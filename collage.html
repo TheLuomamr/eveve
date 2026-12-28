@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XK03R52DVX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-XK03R52DVX');
+    </script>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="icon" type="image/gif/png" href="./images/Profilepics/treeicon.png">
+    <link rel="stylesheet" href="./style/lightbox.css">
+    <script defer src="https://use.fontawesome.com/releases/v5.7.2/js/all.js"
+        integrity="sha384-0pzryjIRos8mFBWMzSSZApWtPl/5++eIfzYmTgBBmXYdhvxPc+XcFEk+zJwDgWbP"
+        crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="./style/photos.css?v=20261228">
+    <style>
+        body {
+            background-color: #d1d6cb;
+        }
+
+        .collage-intro {
+            font-family: "Amatic SC", cursive;
+            font-size: clamp(24px, 3vw, 36px);
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .shuffle-btn {
+            display: block;
+            margin: 18px auto 0;
+            padding: 6px 34px;
+            font-family: "Amatic SC", cursive;
+            font-weight: 700;
+            font-size: clamp(26px, 3vw, 36px);
+            color: #fff;
+            background-color: #b3000c;
+            border: none;
+            border-radius: 40px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            transition: background-color 0.15s, transform 0.15s;
+        }
+
+        .shuffle-btn:hover {
+            background-color: #0d5901;
+            transform: translateY(-2px);
+        }
+
+        .shuffle-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        /* Masonry-style collage: photos keep their own shape */
+        .collage {
+            column-count: 4;
+            column-gap: 26px;
+            max-width: 1300px;
+            margin: 40px auto 0;
+            padding: 0 26px;
+        }
+
+        .polaroid {
+            display: inline-block;
+            width: 100%;
+            margin: 0 0 26px;
+            padding: 10px 10px 4px;
+            background: #fff;
+            border-radius: 3px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+            break-inside: avoid;
+            transform: rotate(var(--tilt, 0deg));
+            transition: transform 0.2s, box-shadow 0.2s;
+            opacity: 0;
+            animation: drop-in 0.5s ease forwards;
+            animation-delay: var(--delay, 0s);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.04);
+            box-shadow: 0 14px 24px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Undo the photo pages' global link and image rules inside the collage */
+        .polaroid a {
+            display: block;
+            margin: 0;
+            font-size: inherit;
+        }
+
+        .polaroid img {
+            display: block;
+            width: 100%;
+            margin: 0;
+            box-shadow: none;
+            border-radius: 2px;
+            background: #eee;
+        }
+
+        .polaroid img:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .polaroid figcaption {
+            font-family: "Amatic SC", cursive;
+            font-weight: 700;
+            font-size: 28px;
+            text-align: center;
+            color: #b3000c;
+            line-height: 1.3;
+        }
+
+        .polaroid figcaption a {
+            display: inline;
+            color: #b3000c;
+        }
+
+        .polaroid figcaption a:hover {
+            color: #0d5901;
+        }
+
+        @keyframes drop-in {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) rotate(var(--tilt, 0deg));
+            }
+
+            to {
+                opacity: 1;
+                transform: rotate(var(--tilt, 0deg));
+            }
+        }
+
+        .collage-status {
+            font-family: "Amatic SC", cursive;
+            font-size: 32px;
+            text-align: center;
+            color: #b3000c;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 1100px) {
+            .collage {
+                column-count: 3;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .collage {
+                column-count: 2;
+                column-gap: 14px;
+                padding: 0 14px;
+                margin-top: 24px;
+            }
+
+            .polaroid {
+                margin-bottom: 14px;
+                padding: 6px 6px 2px;
+            }
+
+            .polaroid figcaption {
+                font-size: 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .polaroid {
+                animation: none;
+                opacity: 1;
+            }
+        }
+    </style>
+    <title>The Collage</title>
+</head>
+
+<body>
+
+    <div class="jumbotron">
+        <a class="homeBtnTop" href="./index.html"><i class="fas fa-home"></i></a>
+        <h1>The Collage<span style="color: #b3000c">.</span></h1>
+        <p class="collage-intro">A random handful of memories from every year. Tap a photo to see it big.</p>
+        <button type="button" class="shuffle-btn" id="shuffleBtn" disabled>
+            <i class="fas fa-random"></i> Shuffle again
+        </button>
+    </div>
+
+    <p class="collage-status" id="status">Gathering the memories...</p>
+    <div class="collage" id="collage"></div>
+
+    <footer class="container-fluid contact">
+        <div class="row">
+            <div class="col-sm-4 text-left">
+                <p id="copyright"> &copy Copyright 2020</p>
+            </div>
+            <div class="col-sm-4 text-center">
+                <p class="footerTitle">Christmas Eveve</p>
+            </div>
+            <div class="col-sm-4 text-right mt-1">
+                <a class="homeBtnBottom" href="./index.html"><i class="fas fa-home"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="lightbox-plus-jquery.min.js"></script>
+    <!-- Backup photo list, used when the page is opened from a file on your computer -->
+    <script src="collage-photos.js"></script>
+    <script>
+        (function () {
+            // Fewer photos on phones so the page loads quickly on mobile data.
+            var COUNT = window.matchMedia('(max-width: 767px)').matches ? 12 : 20;
+
+            var collage = document.getElementById('collage');
+            var statusEl = document.getElementById('status');
+            var shuffleBtn = document.getElementById('shuffleBtn');
+            var years = []; // [{ year, page, photos: [url, ...] }]
+
+            function shuffle(list) {
+                var a = list.slice();
+                for (var i = a.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var t = a[i]; a[i] = a[j]; a[j] = t;
+                }
+                return a;
+            }
+
+            function fetchPage(url) {
+                return fetch(url).then(function (res) {
+                    if (!res.ok) throw new Error(url + ' ' + res.status);
+                    return res.text();
+                }).then(function (html) {
+                    return new DOMParser().parseFromString(html, 'text/html');
+                });
+            }
+
+            // The year cards on the home page say which year pages exist,
+            // and each year page lists its own photos.
+            function loadYears() {
+                var home = new URL('index.html', location.href);
+                return fetchPage(home).then(function (doc) {
+                    var pages = [];
+                    doc.querySelectorAll('#photos .card a[href]').forEach(function (a) {
+                        var href = a.getAttribute('href');
+                        if (/\.html$/i.test(href) && pages.indexOf(href) === -1) pages.push(href);
+                    });
+                    return Promise.all(pages.map(function (href) {
+                        var pageUrl = new URL(href, home);
+                        return fetchPage(pageUrl).then(function (page) {
+                            var active = page.querySelector('.nav .active-page');
+                            var photos = [];
+                            page.querySelectorAll('a[data-lightbox]').forEach(function (link) {
+                                photos.push(new URL(link.getAttribute('href'), pageUrl).href);
+                            });
+                            return {
+                                year: active ? active.textContent.trim() : '',
+                                page: href,
+                                photos: photos
+                            };
+                        }).catch(function () { return null; });
+                    }));
+                }).then(function (list) {
+                    years = list.filter(function (y) { return y && y.photos.length; });
+                });
+            }
+
+            // Take turns between years so every year shows up, not just the
+            // years with the most photos.
+            function pickPhotos() {
+                var pools = shuffle(years).map(function (y) {
+                    return { info: y, photos: shuffle(y.photos) };
+                });
+                var picks = [];
+                while (picks.length < COUNT) {
+                    var added = false;
+                    for (var i = 0; i < pools.length && picks.length < COUNT; i++) {
+                        var src = pools[i].photos.pop();
+                        if (src) {
+                            picks.push({ src: src, year: pools[i].info.year, page: pools[i].info.page });
+                            added = true;
+                        }
+                    }
+                    if (!added) break;
+                }
+                return shuffle(picks);
+            }
+
+            function render() {
+                collage.innerHTML = '';
+                pickPhotos().forEach(function (p, i) {
+                    var fig = document.createElement('figure');
+                    fig.className = 'polaroid';
+                    fig.style.setProperty('--tilt', (Math.random() * 6 - 3).toFixed(1) + 'deg');
+                    fig.style.setProperty('--delay', (i * 0.05).toFixed(2) + 's');
+
+                    var link = document.createElement('a');
+                    link.href = p.src;
+                    link.setAttribute('data-lightbox', 'collage');
+                    link.setAttribute('data-title', p.year);
+
+                    var img = document.createElement('img');
+                    img.src = p.src;
+                    img.alt = 'Christmas Eve Eve ' + p.year;
+                    img.loading = 'lazy';
+                    img.decoding = 'async';
+                    link.appendChild(img);
+
+                    var caption = document.createElement('figcaption');
+                    var yearLink = document.createElement('a');
+                    yearLink.href = p.page;
+                    yearLink.textContent = p.year;
+                    yearLink.title = 'See all of ' + p.year;
+                    caption.appendChild(yearLink);
+
+                    fig.appendChild(link);
+                    fig.appendChild(caption);
+                    collage.appendChild(fig);
+                });
+            }
+
+            shuffleBtn.addEventListener('click', function () {
+                render();
+                window.scrollTo({ top: collage.offsetTop - 20, behavior: 'smooth' });
+            });
+
+            // Online, read the year pages so new photos show up on their own.
+            // If that fails (e.g. the page was opened from a file), use the backup list.
+            function useBackupList() {
+                years = (window.COLLAGE_YEARS || []).filter(function (y) { return y.photos.length; });
+            }
+
+            var load = location.protocol === 'file:'
+                ? Promise.resolve(useBackupList())
+                : loadYears().then(function () {
+                    if (!years.length) useBackupList();
+                }, useBackupList);
+
+            load.then(function () {
+                if (!years.length) throw new Error('no photos found');
+                statusEl.style.display = 'none';
+                shuffleBtn.disabled = false;
+                render();
+            }).catch(function () {
+                statusEl.textContent = "Couldn't load the photos right now. Try refreshing the page.";
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
