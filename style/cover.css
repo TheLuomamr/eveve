@@ -629,3 +629,8 @@ footer {
   text-align: center;
   margin: 10px 0 20px;
 }
+/* Future years: no page yet, so no click-me hover effect */
+.card-upcoming .card-img-top:hover {
+  -webkit-filter: none;
+  filter: none;
+}
