@@ -720,3 +720,45 @@ footer {
     font-size: 18px;
   }
 }
+
+/*==========2026 champion (under Kaz)==============*/
+.champion {
+  border-top: black solid 2px;
+  padding-top: 50px;
+  margin: 0 auto 40px;
+  max-width: 520px;
+}
+.championTrophy {
+  font-size: 46px;
+  color: #d4a017;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.25));
+}
+.championTitle {
+  font-family: "Amatic SC", cursive;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  color: #b3000c;
+  margin: 10px 0 22px;
+}
+.championPhoto {
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 50%;
+  border: 6px solid #fff;
+  box-shadow: 0 0 0 5px #d4a017, 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+.championName {
+  margin: 14px 0 0;
+}
+@media (max-width: 767px) {
+  .championTitle {
+    font-size: 32px;
+  }
+  .championPhoto {
+    width: 160px;
+    height: 160px;
+  }
+}
