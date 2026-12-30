@@ -762,3 +762,63 @@ footer {
     height: 160px;
   }
 }
+
+/*==========Family cards: flip to the real photo==============*/
+.flipCard {
+  display: inline-block;
+  width: 320px;
+  max-width: 90%;
+  aspect-ratio: 2 / 3;
+  perspective: 1200px;
+  cursor: pointer;
+  outline: none;
+}
+.flipInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.flipCard .profileCard {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.flipCard .flipBack {
+  transform: rotateY(180deg);
+  object-position: 50% 30%;
+}
+/* Flip on hover (mouse), on keyboard focus, or when tapped (phones) */
+@media (hover: hover) {
+  .flipCard:hover .flipInner {
+    transform: rotateY(180deg);
+  }
+}
+.flipCard:focus-visible .flipInner,
+.flipCard.flipped .flipInner {
+  transform: rotateY(180deg);
+}
+.flipCard:focus-visible {
+  outline: 3px solid #0d5901;
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flipInner {
+    transition: none;
+  }
+}
+/* Phones: never scroll sideways (stops a small side-to-side wiggle) */
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+}
