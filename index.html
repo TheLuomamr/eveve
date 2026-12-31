@@ -22,7 +22,7 @@
         integrity="sha384-0pzryjIRos8mFBWMzSSZApWtPl/5++eIfzYmTgBBmXYdhvxPc+XcFEk+zJwDgWbP"
         crossorigin="anonymous"></script>
     <!-- <link href="path/to/lightbox.css" rel="stylesheet" /> -->
-    <link rel="stylesheet" href="./style/cover.css?v=20261230b">
+    <link rel="stylesheet" href="./style/cover.css?v=20261230c">
     <link rel="icon" type="image/gif/png" href="images/Profilepics/treeicon.png">
     <title>Christmas Eve Eve</title>
 </head>
@@ -35,7 +35,12 @@
             <h1>Christmas</h1>
             <h1 id="eveve">eveve</h1>
             --->
-            <img class="logo1" src="./images/logo4.png" alt="Christmas Eve Eve">
+            <div class="logoFlip">
+                <div class="logoFlipInner">
+                    <img class="logo1 logoFront" src="./images/logo4.png" alt="Christmas Eve Eve">
+                    <img class="logoBack" src="./images/Logo1.png" alt="" aria-hidden="true">
+                </div>
+            </div>
             <!-- 
             <div id="mySidenav" class="sidenav">
                 <a href="#about" id="aboutTab"><i class="fas fa-book-open iconTab"></i>The Story.</a>
@@ -688,7 +693,7 @@
                 </div>
                 <div class="col-sm-4 text-center">
                     <p class="footerTitle">Christmas Eveve</p>
-                    <p class="footerHint">(On your Phone? Dare you to tap this 5 times)</p>
+                    <p class="footerHint">(Dare you to tap this 5 times)</p>
                 </div>
             </div>
         </footer>
@@ -720,7 +725,17 @@
                 });
             })();
         </script>
-        <script src="blizzard.js"></script>
+        <script>
+        // Flip the header logo between the current and the original every 3 seconds.
+        (function () {
+            var inner = document.querySelector('.logoFlipInner');
+            if (!inner || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            setInterval(function () {
+                if (!document.hidden) inner.classList.toggle('flipped');
+            }, 3000);
+        })();
+    </script>
+    <script src="blizzard.js"></script>
 </body>
 
 </html>
