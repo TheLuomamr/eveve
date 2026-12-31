@@ -108,7 +108,7 @@
   // Phones: tap the footer title 5 times, each within a second of the last.
   var taps = 0, lastTap = 0;
   document.addEventListener('click', function (e) {
-    if (!e.target.closest || !e.target.closest('.footerTitle')) return;
+    if (!e.target.closest || !e.target.closest('.footerTitle, .footerHint')) return;
     var now = Date.now();
     taps = now - lastTap < 1000 ? taps + 1 : 1;
     lastTap = now;
