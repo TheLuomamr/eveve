@@ -225,3 +225,14 @@ h2 {
   display: block;
   margin: 0;
 }
+
+/* Photo grid: keep each row even by giving every thumbnail the same shape
+   (the full photo still opens in the lightbox) */
+.photos img.photoWide {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.photos img.photoTall {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
